@@ -29,7 +29,7 @@ fn heat_ms() -> f64 {
 fn speed_limit() -> Option<f32> {
     let dir = "/sys/devices/system/cpu/cpu0/cpufreq";
     let (now, max) = (number(&format!("{dir}/scaling_max_freq"))?, number(&format!("{dir}/cpuinfo_max_freq"))?);
-    (max > 0.0).then(|| (now / max * 100.0) as f32)
+    (max > 0.0).then_some((now / max * 100.0) as f32)
 }
 
 fn parse_pss(text: &str) -> Option<u64> {
