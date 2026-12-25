@@ -1,0 +1,22 @@
+[package]
+name = "its-always-chrome"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Tells you in one sentence why your computer is slow. Spoiler: it's Chrome."
+license = "MIT"
+repository = "https://github.com/thvtzy/its-always-chrome"
+keywords = ["slow", "performance", "diagnose", "cpu", "memory"]
+categories = ["command-line-utilities"]
+exclude = ["assets/", "scripts/", ".github/"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = { version = "0.40.5", default-features = false, features = ["system", "disk"] }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
